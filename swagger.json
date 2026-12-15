@@ -295,6 +295,56 @@
         }
       }
     },
+    "/prune": {
+      "put": {
+        "tags": [
+          "misc"
+        ],
+        "summary": "Prune wallet from given height.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "height": {
+                  "description": "Block height range for pruning the wallet.",
+                  "type": "integer",
+                  "example": 300000,
+                  "default": 300000,
+                  "format": "int64"
+                },
+                "dryRun": {
+                  "description": "If `dryRun` is not set to `true`, the actual deletion is performed.",
+                  "type": "boolean",
+                  "example": true,
+                  "default": false
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/Success"
+          },
+          "400": {
+            "$ref": "#/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/responses/UnauthorizedError"
+          },
+          "403": {
+            "$ref": "#/responses/NotOpen"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
     "/reset": {
       "put": {
         "tags": [
