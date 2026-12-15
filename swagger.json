@@ -328,7 +328,36 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/Success"
+            "description": "Prune completed. If dryRun was true, nothing was modified and the values are what would be removed.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dryRun": {
+                  "type": "boolean",
+                  "description": "Whether this was a simulation (nothing was modified)",
+                  "example": false
+                },
+                "spentInputsRemoved": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "Number of spent inputs removed (or that would be removed in a dry run)",
+                  "example": 0
+                },
+                "transactionsRemoved": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "Number of confirmed transactions removed (or that would be removed in a dry run)",
+                  "example": 0
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "dryRun": false,
+                "spentInputsRemoved": 0,
+                "transactionsRemoved": 0
+              }
+            }
           }
         }
       }
