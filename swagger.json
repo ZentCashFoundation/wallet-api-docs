@@ -305,7 +305,7 @@
           {
             "in": "body",
             "name": "body",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "object",
               "properties": {
@@ -319,7 +319,7 @@
                 "dryRun": {
                   "description": "If `dryRun` is not set to `true`, the actual deletion is performed.",
                   "type": "boolean",
-                  "example": true,
+                  "example": false,
                   "default": false
                 }
               }
